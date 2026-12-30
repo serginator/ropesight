@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ropesight</title>
+<meta name="claude:search" content="A rhythm game and practice tool for English church bell ringing. Choose one of six ropes in an ochre tower room and press when your bell should sound, while the computer rings the others through plain hunt, Plain Bob, Grandsire, Stedman, Kent and Cambridge. You can also write your own method and see whether it repeats a row. A change ringing simulator, method trainer and bell game.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Goudy+Bookletter+1911&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <section id="room" tabindex="-1" aria-label="Ringing room">
+    <canvas id="chamber" role="img" aria-label="Six bell ropes hang in a circle in a church tower. The nearest rope is yours."></canvas>
+    <header>
+      <h1>Ropesight</h1>
+      <p id="lead">One of these ropes is yours. The computer rings the others.</p>
+    </header>
+    <p id="call" role="status"></p>
+    <p id="tell"></p>
+  </section>
+
+  <aside id="board" aria-label="Board">
+    <form id="choose">
+      <h2>What will you ring?</h2>
+      <div id="methods" role="radiogroup" aria-label="Method"></div>
+      <p id="hint"></p>
+      <div class="set">
+        <label>Your bell<select id="bell"></select></label>
+        <label>Speed<select id="pace"><option value="0.5">Very slow</option><option value="0.4" selected>Slow</option><option value="0.32">Tower speed</option></select></label>
+        <label>Help<select id="help"><option value="2">Rows and rope</option><option value="1">Rope only</option><option value="0">None</option></select></label>
+        <label>Your bell sounds<select id="lag"><option value="0">When you press</option><option value="0.6">After its swing</option></select></label>
+      </div>
+      <div class="go"><button id="start" type="submit">Ring</button><button id="listen" type="button">Only listen</button><span id="long"></span></div>
+    </form>
+
+    <div id="live" hidden>
+      <h2 id="nowname"></h2>
+      <canvas id="rows" role="img" aria-label="The rows of the method. Your bell is blue and the treble is red."></canvas>
+      <p id="blind" hidden></p>
+      <div class="go"><button id="stop" type="button">Stand</button><span id="count"></span></div>
+    </div>
+
+    <div id="done" hidden>
+      <h2 id="donename"></h2>
+      <p id="when"></p>
+      <p id="score"><b id="big"></b> <span id="bigsay"></span></p>
+      <canvas id="strikes" role="img" aria-label="Each dot is one of your blows. Higher is early and lower is late."></canvas>
+      <p class="axis"><span>Higher is early, lower is late</span><span id="crosses"></span></p>
+      <dl id="facts"></dl>
+      <p id="advice"></p>
+      <div class="go"><button id="again" type="button">Ring it again</button><button id="back" type="button">Choose another</button></div>
+    </div>
+  </aside>
+</main>
+
+<section id="how" class="band">
+  <h2>Heavy bells cannot play a tune</h2>
+  <div class="cols">
+    <div><h3>A bell is slow</h3><p>In an English tower each bell turns a full circle, one way and then back. The ringer can hold it at the top for a moment, but not for long. So each bell sounds once in every row, and it can move only one place from one row to the next.</p></div>
+    <div><h3>So they ring orders</h3><p>Ringers begin in rounds, from the highest bell to the lowest. Then the order changes on every row. No row may come twice. A method is a short rule that makes the rows, and each ringer learns its path by heart.</p></div>
+    <div><h3>You follow a rope</h3><p>There is no sheet music. You know your place, and you look for the rope that moves just before yours. Ringers call that skill ropesight. It is hard, and then one day you see it.</p></div>
+  </div>
+</section>
+
+<section id="write" class="band">
+  <h2>Write your own method</h2>
+  <p>Write which places stay still at each change. All other bells swap in pairs, and <b>x</b> means that every pair swaps. A comma splits the changes into two parts. Each part is read forwards, then backwards without its last change.</p>
+  <div class="set">
+    <label>Start from<select id="from"></select></label>
+    <label>Bells<select id="stage"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+    <label class="wide">Changes<input id="notation" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false" value="x16x36x36,12"></label>
+    <label class="wide">Name<input id="title" maxlength="40" autocomplete="off" placeholder="A new method needs a name"></label>
+  </div>
+  <canvas id="course" role="img" aria-label="The path of each bell through the method. Bell 2 is blue and the treble is red."></canvas>
+  <div id="verdict"><p id="truth" role="status"></p><button id="ringown" type="button">Ring this method</button></div>
+</section>
+
+<section id="notes" class="band">
+  <h2>What is real here, and what is not</h2>
+  <div class="cols">
+    <div><h3>Real</h3><p>Plain Bob Doubles, Plain Bob Minor, Grandsire, Kent and Cambridge match the tables of the Central Council of Church Bell Ringers, change by change. The last item on the board rings all 720 orders of six bells. A test counts them.</p></div>
+    <div><h3>Simplified</h3><p>In a tower, the sound comes well after the pull. Here it comes at once, unless you set “Your bell sounds” to “After its swing”. The other ringers never make a mistake, and they do not wait for you.</p></div>
+    <div><h3>Missing</h3><p>You do not feel the weight, and that is most of the skill. To learn that, you need a tower and a teacher.</p></div>
+  </div>
+</section>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

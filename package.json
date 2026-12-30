@@ -1,0 +1,13 @@
+{
+  "name": "ropesight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ring one bell in a church tower. The computer rings the others.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs",
+    "start": "python3 -m http.server 8178"
+  }
+}
